@@ -1,0 +1,17 @@
+{
+  "name": "acqua-fit",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "db:setup": "bun run apps/server/src/scripts/setup-db.ts",
+    "dev:server": "bun --hot apps/server/src/index.ts",
+    "dev:web": "cd apps/web && bun run dev",
+    "dev": "concurrently -n api,web -c cyan,magenta \"bun run dev:server\" \"bun run dev:web\""
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/bun": "latest",
+    "concurrently": "^9.0.0"
+  }
+}
